@@ -1,0 +1,6 @@
+@PZ17_Tregubova_HostAddress = http://localhost:5100
+
+GET {{PZ17_Tregubova_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
