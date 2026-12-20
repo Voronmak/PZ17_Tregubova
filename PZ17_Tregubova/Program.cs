@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using PZ17_Tregubova.Data;
 
 namespace PZ17_Tregubova
 {
@@ -10,6 +12,12 @@ namespace PZ17_Tregubova
             // Add services to the container.
 
             builder.Services.AddControllers();
+
+            builder.Services.AddDbContext<AppDbContext>(options =>
+                options.UseSqlServer(
+                    builder.Configuration.GetConnectionString("DefaultConnection")
+                )
+            );
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
