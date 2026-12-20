@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using PZ17_Tregubova.Data;
+using PZ17_Tregubova.Middleware;
+using PZ17_Tregubova.Repositories;
+using PZ17_Tregubova.Services;
 
 namespace PZ17_Tregubova
 {
@@ -22,7 +25,22 @@ namespace PZ17_Tregubova
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
+            builder.Services.AddScoped(
+                typeof(IRepository<>),
+                typeof(Repository<>)
+            );
+
+            builder.Services.AddScoped<IMemberService, MemberService>();
+
+            builder.Services.AddScoped<IRoomService, RoomService>();
+
+            builder.Services.AddScoped<ITaskService, TaskService>();
+
+            builder.Services.AddScoped<IExecutionService, ExecutionService>();
+
             var app = builder.Build();
+
+            app.UseMiddleware<ExceptionMiddleware>();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
